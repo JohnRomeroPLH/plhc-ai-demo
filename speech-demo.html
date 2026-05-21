@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PLHC AI Demo</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f7fb;
+      padding: 40px;
+      color: #1f2937;
+    }
+
+    h1 {
+      color: #1f3f6d;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    button {
+      background: #1f3f6d;
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #transcript {
+      margin-top: 20px;
+      padding: 16px;
+      background: #eef4ff;
+      border-radius: 8px;
+      min-height: 60px;
+    }
+
+    pre {
+      background: #111827;
+      color: #d1fae5;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .field {
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>PLHC AI-Assisted Documentation Demo</h1>
+
+<div class="card">
+
+  <h2>1. Provider Speaks Naturally</h2>
+
+  <button onclick="startRecognition()">🎤 Start Speaking</button>
+
+  <div id="transcript">
+    Waiting for provider speech...
+  </div>
+
+</div>
+
+<div class="card">
+
+  <h2>2. AI Structured JSON Output</h2>
+
+  <pre id="jsonOutput">
+Waiting for AI extraction...
+  </pre>
+
+</div>
+
+<div class="card">
+
+  <h2>3. Suggested Discrete Fields</h2>
+
+  <div class="field"><strong>Severity:</strong> <span id="severity">--</span></div>
+
+  <div class="field"><strong>Stability:</strong> <span id="stability">--</span></div>
+
+  <div class="field"><strong>Medication:</strong> <span id="medication">--</span></div>
+
+  <div class="field"><strong>Past Intervention:</strong> <span id="past">--</span></div>
+
+  <div class="field"><strong>Reason Stopped:</strong> <span id="reason">--</span></div>
+
+  <div class="field"><strong>Plan:</strong> <span id="plan">--</span></div>
+
+</div>
+
+<script>
+
+function startRecognition() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = 'en-US';
+
+  recognition.start();
+
+  recognition.onresult = function(event) {
+
+    const transcript =
+      event.results[0][0].transcript;
+
+    document.getElementById("transcript").innerHTML =
+      transcript;
+
+    simulateAI(transcript);
+  };
+}
+
+function simulateAI(transcript) {
+
+  const fakeJson = {
+    severity: "Severe",
+    stability: "Stabilizing",
+    medication: "Buprenorphine-naloxone",
+    past_intervention: "Methadone",
+    reason_stopped: "Lack of efficacy",
+    plan: "Continue current treatment and follow up in two weeks"
+  };
+
+  document.getElementById("jsonOutput").textContent =
+    JSON.stringify(fakeJson, null, 2);
+
+  document.getElementById("severity").innerText =
+    fakeJson.severity;
+
+  document.getElementById("stability").innerText =
+    fakeJson.stability;
+
+  document.getElementById("medication").innerText =
+    fakeJson.medication;
+
+  document.getElementById("past").innerText =
+    fakeJson.past_intervention;
+
+  document.getElementById("reason").innerText =
+    fakeJson.reason_stopped;
+
+  document.getElementById("plan").innerText =
+    fakeJson.plan;
+}
+
+</script>
+
+</body>
+</html>
